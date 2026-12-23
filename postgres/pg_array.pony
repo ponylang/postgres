@@ -108,18 +108,20 @@ class val PgArray is (FieldData & FieldDataEquatable & Equatable[PgArray])
           if (v.size() == 0) or _needs_quoting(v) then
             s.push('"')
             for ch in v.values() do
-              if (ch == '"') or (ch == '\\') then s.push('\\') end
+              if (ch == '"') or (ch == '\\') then
+                s.push('\\')
+              end
               s.push(ch)
             end
             s.push('"')
           else
             s.append(v)
-            end
           end
+        end
       end
       s.push('}')
       s
-      end
+    end
 
   fun tag _needs_quoting(v: String val): Bool =>
     for ch in v.values() do
